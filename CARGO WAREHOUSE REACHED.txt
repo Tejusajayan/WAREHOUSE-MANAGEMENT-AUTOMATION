@@ -1,0 +1,1469 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "seconds"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -360,
+        0
+      ],
+      "id": "4408d80a-b012-45b7-b6ac-c39aa5ad4d57",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appGOJRgoeu4TqrDs",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblAt9b37aEsbef2l",
+          "mode": "id"
+        },
+        "filterByFormula": "AND({CARGO STATUS} = \"REACHED WAREHOUSE\", {SALES NOTIFIED} = \"NO\")",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -140,
+        0
+      ],
+      "id": "e0c19860-c54b-46c2-bf21-f6465167d57e",
+      "name": "Airtable",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "rJtofgpNlszquYOO",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        60,
+        0
+      ],
+      "id": "50824490-4b5c-435d-918f-632336d74bb8",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "queryString": "={{ $json['CARGO NUMBER'].text }}",
+        "returnAll": true,
+        "filter": {},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        300,
+        0
+      ],
+      "id": "fa48f5ff-590e-4b0a-93ce-45b4dca0f434",
+      "name": "Google Drive",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "aeExvjBZ8bwyKGfv",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f20b79cc-c7de-4a8c-ab3b-e5910c40f91c",
+              "name": "DOWNLOAD LINK",
+              "value": "=https://drive.google.com/uc?export=download&id={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "a7107b2f-e498-471b-a45b-a67b2d72c39a",
+              "name": "CARGO TRACKING NUMBER",
+              "value": "={{ $('Loop Over Items').item.json['CARGO NUMBER'].text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "ignoreConversionErrors": true
+        }
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        500,
+        0
+      ],
+      "id": "a81c1697-a8ff-4077-a239-e51662884b0e",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Loop Over Items').item.json['SALES REPRESENTATIVE NAME'] }}",
+                    "rightValue": "=IDRIS",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "98085038-c6de-4447-b660-59fb79cc56b8"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "IDRIS"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "cf612add-0cd6-42c1-96dd-44eab3f0cae1",
+                    "leftValue": "={{ $('Loop Over Items').item.json['SALES REPRESENTATIVE NAME'] }}",
+                    "rightValue": "ASHIF",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ASHIF"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "8d33da0a-2d22-4742-8410-7890e5fd8d19",
+                    "leftValue": "={{ $('Loop Over Items').item.json['SALES REPRESENTATIVE NAME'] }}",
+                    "rightValue": "FAVAZ",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "FAVAZ"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "5b0b2fe4-de82-4178-9995-0437be2cf90d",
+                    "leftValue": "={{ $('Loop Over Items').item.json['SALES REPRESENTATIVE NAME'] }}",
+                    "rightValue": "JEENA",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "JEENA"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "0e081bdd-f821-4d97-acb2-1406589e1b0c",
+                    "leftValue": "={{ $('Loop Over Items').item.json['SALES REPRESENTATIVE NAME'] }}",
+                    "rightValue": "JOBIN",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "JOBIN"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "8072e17f-16f1-4d4e-8e43-2c947f32296f",
+                    "leftValue": "={{ $('Loop Over Items').item.json['SALES REPRESENTATIVE NAME'] }}",
+                    "rightValue": "ALEXIS",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ALEXIS"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "6bc41548-99fc-46a8-b0ae-439a1fdb424b",
+                    "leftValue": "={{ $('Loop Over Items').item.json['SALES REPRESENTATIVE NAME'] }}",
+                    "rightValue": "RICHARD",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "RICHARD"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "d76a9147-2766-4cb1-aefd-44fe99d6ee17",
+                    "leftValue": "={{ $('Loop Over Items').item.json['SALES REPRESENTATIVE NAME'] }}",
+                    "rightValue": "JESTON",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "JESTON"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "dc9ca750-48ac-4af7-a7d8-2bdddaf1e295",
+                    "leftValue": "={{ $('Loop Over Items').item.json['SALES REPRESENTATIVE NAME'] }}",
+                    "rightValue": "MILLER",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "MILLER"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "6069c0e4-ea6d-4469-8e1f-301db2374e2e",
+                    "leftValue": "={{ $('Loop Over Items').item.json['SALES REPRESENTATIVE NAME'] }}",
+                    "rightValue": "KADHAR",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "KADHAR"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "42aed7e3-564f-4f48-8171-da778cb7f4e2",
+                    "leftValue": "={{ $('Loop Over Items').item.json['SALES REPRESENTATIVE NAME'] }}",
+                    "rightValue": "SREEKUMAR",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "SREEKUMAR"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "adc7a4b2-e1b0-4a8e-b58f-92e8e6191222",
+                    "leftValue": "={{ $('Loop Over Items').item.json['SALES REPRESENTATIVE NAME'] }}",
+                    "rightValue": "TEJUS",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "TEJUS"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        700,
+        -200
+      ],
+      "id": "fbf8cd12-9579-4f81-8688-f907c0d596cd",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "fromEmail": "operations@marchtech.net",
+        "toEmail": "idris@fastcfs.com",
+        "subject": "Customer Cargo Reached Warehouse.",
+        "html": "=<p>Hello Idris,</p>\n<p>This is to inform you that your customer’s cargo has successfully reached the warehouse.</p>\n<h3>Customer & Cargo Details</h3>\n<ul>\n  <li><strong>Cargo Tracking Number:</strong> {{ $json['CARGO TRACKING NUMBER'] }}</li>\n  <li><strong>Customer Name:</strong> {{ $('Loop Over Items').item.json['CUSTOMER NAME'] }}</li>\n  <li><strong>Email:</strong> {{ $('Loop Over Items').item.json.EMAIL }}</li>\n  <li><strong>Mobile Number:</strong> {{ $('Loop Over Items').item.json['CUSTOMER WHATSAPP NUMBER'] }}</li>\n<li><strong>Cargo Destination:</strong> {{ $('Loop Over Items').item.json['CARGO DESTINATION'] }}</li>\n</ul>\n<br>\n<p>If needed, you can download the QR code associated with this cargo from the link below:</p>\n<p><a href=\"{{ $('Edit Fields').item.json['DOWNLOAD LINK'] }}\">Click Here to Download QR Code</a></p>",
+        "options": {
+          "appendAttribution": false,
+          "ccEmail": "cs3@fastcfs.com"
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1120,
+        -760
+      ],
+      "id": "7f43a194-bc6f-4578-9c42-46b58a50cac1",
+      "name": "IDRIS",
+      "webhookId": "4973edb2-abf3-4e87-9bd4-29796d552b13",
+      "credentials": {
+        "smtp": {
+          "id": "iDmnBHfsSAm2mBbi",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "operations@marchtech.net",
+        "toEmail": "ashif@fastcfs.com",
+        "subject": "Customer Cargo Reached Warehouse.",
+        "html": "=<p>Hello Ashif,</p>\n<p>This is to inform you that your customer’s cargo has successfully reached the warehouse.</p>\n<h3>Customer & Cargo Details</h3>\n<ul>\n  <li><strong>Cargo Tracking Number:</strong> {{ $json['CARGO TRACKING NUMBER'] }}</li>\n  <li><strong>Customer Name:</strong> {{ $('Loop Over Items').item.json['CUSTOMER NAME'] }}</li>\n  <li><strong>Email:</strong> {{ $('Loop Over Items').item.json.EMAIL }}</li>\n  <li><strong>Mobile Number:</strong> {{ $('Loop Over Items').item.json['CUSTOMER WHATSAPP NUMBER'] }}</li>\n<li><strong>Cargo Destination:</strong> {{ $('Loop Over Items').item.json['CARGO DESTINATION'] }}</li>\n</ul>\n<br>\n<p>If needed, you can download the QR code associated with this cargo from the link below:</p>\n<p><a href=\"{{ $('Edit Fields').item.json['DOWNLOAD LINK'] }}\">Click Here to Download QR Code</a></p>",
+        "options": {
+          "appendAttribution": false,
+          "ccEmail": "cs3@fastcfs.com"
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1120,
+        -600
+      ],
+      "id": "59efdd79-9a49-4296-9517-9f5c361dc96e",
+      "name": "ASHIF",
+      "webhookId": "4973edb2-abf3-4e87-9bd4-29796d552b13",
+      "credentials": {
+        "smtp": {
+          "id": "iDmnBHfsSAm2mBbi",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "operations@marchtech.net",
+        "toEmail": "favaz@fastcfs.com",
+        "subject": "Customer Cargo Reached Warehouse.",
+        "html": "=<p>Hello Favaz,</p>\n<p>This is to inform you that your customer’s cargo has successfully reached the warehouse.</p>\n<h3>Customer & Cargo Details</h3>\n<ul>\n  <li><strong>Cargo Tracking Number:</strong> {{ $json['CARGO TRACKING NUMBER'] }}</li>\n  <li><strong>Customer Name:</strong> {{ $('Loop Over Items').item.json['CUSTOMER NAME'] }}</li>\n  <li><strong>Email:</strong> {{ $('Loop Over Items').item.json.EMAIL }}</li>\n  <li><strong>Mobile Number:</strong> {{ $('Loop Over Items').item.json['CUSTOMER WHATSAPP NUMBER'] }}</li>\n<li><strong>Cargo Destination:</strong> {{ $('Loop Over Items').item.json['CARGO DESTINATION'] }}</li>\n</ul>\n<br>\n<p>If needed, you can download the QR code associated with this cargo from the link below:</p>\n<p><a href=\"{{ $('Edit Fields').item.json['DOWNLOAD LINK'] }}\">Click Here to Download QR Code</a></p>",
+        "options": {
+          "appendAttribution": false,
+          "ccEmail": "cs3@fastcfs.com"
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1120,
+        -440
+      ],
+      "id": "055b88ef-f29b-4e94-acae-7f8975114501",
+      "name": "FAVAZ",
+      "webhookId": "4973edb2-abf3-4e87-9bd4-29796d552b13",
+      "credentials": {
+        "smtp": {
+          "id": "iDmnBHfsSAm2mBbi",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "operations@marchtech.net",
+        "toEmail": "jeena@fastcfs.com",
+        "subject": "Customer Cargo Reached Warehouse.",
+        "html": "=<p>Hello Jeena,</p>\n<p>This is to inform you that your customer’s cargo has successfully reached the warehouse.</p>\n<h3>Customer & Cargo Details</h3>\n<ul>\n  <li><strong>Cargo Tracking Number:</strong> {{ $json['CARGO TRACKING NUMBER'] }}</li>\n  <li><strong>Customer Name:</strong> {{ $('Loop Over Items').item.json['CUSTOMER NAME'] }}</li>\n  <li><strong>Email:</strong> {{ $('Loop Over Items').item.json.EMAIL }}</li>\n  <li><strong>Mobile Number:</strong> {{ $('Loop Over Items').item.json['CUSTOMER WHATSAPP NUMBER'] }}</li>\n<li><strong>Cargo Destination:</strong> {{ $('Loop Over Items').item.json['CARGO DESTINATION'] }}</li>\n</ul>\n<br>\n<p>If needed, you can download the QR code associated with this cargo from the link below:</p>\n<p><a href=\"{{ $('Edit Fields').item.json['DOWNLOAD LINK'] }}\">Click Here to Download QR Code</a></p>",
+        "options": {
+          "appendAttribution": false,
+          "ccEmail": "cs3@fastcfs.com"
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1120,
+        -280
+      ],
+      "id": "bfcd9a5a-2fbc-43ce-9564-f7285ed0eeac",
+      "name": "JEENA",
+      "webhookId": "4973edb2-abf3-4e87-9bd4-29796d552b13",
+      "credentials": {
+        "smtp": {
+          "id": "iDmnBHfsSAm2mBbi",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "operations@marchtech.net",
+        "toEmail": "jobin@Fastcfs.com",
+        "subject": "Customer Cargo Reached Warehouse.",
+        "html": "=<p>Hello Jobin,</p>\n<p>This is to inform you that your customer’s cargo has successfully reached the warehouse.</p>\n<h3>Customer & Cargo Details</h3>\n<ul>\n  <li><strong>Cargo Tracking Number:</strong> {{ $json['CARGO TRACKING NUMBER'] }}</li>\n  <li><strong>Customer Name:</strong> {{ $('Loop Over Items').item.json['CUSTOMER NAME'] }}</li>\n  <li><strong>Email:</strong> {{ $('Loop Over Items').item.json.EMAIL }}</li>\n  <li><strong>Mobile Number:</strong> {{ $('Loop Over Items').item.json['CUSTOMER WHATSAPP NUMBER'] }}</li>\n<li><strong>Cargo Destination:</strong> {{ $('Loop Over Items').item.json['CARGO DESTINATION'] }}</li>\n</ul>\n<br>\n<p>If needed, you can download the QR code associated with this cargo from the link below:</p>\n<p><a href=\"{{ $('Edit Fields').item.json['DOWNLOAD LINK'] }}\">Click Here to Download QR Code</a></p>",
+        "options": {
+          "appendAttribution": false,
+          "ccEmail": "cs3@fastcfs.com"
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1120,
+        -120
+      ],
+      "id": "5613247d-a466-48c2-84a2-67729d9f847a",
+      "name": "JOBIN",
+      "webhookId": "4973edb2-abf3-4e87-9bd4-29796d552b13",
+      "credentials": {
+        "smtp": {
+          "id": "iDmnBHfsSAm2mBbi",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "operations@marchtech.net",
+        "toEmail": "alexis@fastcfs.com",
+        "subject": "Customer Cargo Reached Warehouse.",
+        "html": "=<p>Hello Alexis,</p>\n<p>This is to inform you that your customer’s cargo has successfully reached the warehouse.</p>\n<h3>Customer & Cargo Details</h3>\n<ul>\n  <li><strong>Cargo Tracking Number:</strong> {{ $json['CARGO TRACKING NUMBER'] }}</li>\n  <li><strong>Customer Name:</strong> {{ $('Loop Over Items').item.json['CUSTOMER NAME'] }}</li>\n  <li><strong>Email:</strong> {{ $('Loop Over Items').item.json.EMAIL }}</li>\n  <li><strong>Mobile Number:</strong> {{ $('Loop Over Items').item.json['CUSTOMER WHATSAPP NUMBER'] }}</li>\n<li><strong>Cargo Destination:</strong> {{ $('Loop Over Items').item.json['CARGO DESTINATION'] }}</li>\n</ul>\n<br>\n<p>If needed, you can download the QR code associated with this cargo from the link below:</p>\n<p><a href=\"{{ $('Edit Fields').item.json['DOWNLOAD LINK'] }}\">Click Here to Download QR Code</a></p>",
+        "options": {
+          "appendAttribution": false,
+          "ccEmail": "cs3@fastcfs.com"
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1120,
+        40
+      ],
+      "id": "911d931f-fb7f-44c3-a16c-dfccf2a9c2ab",
+      "name": "ALEXIS",
+      "webhookId": "4973edb2-abf3-4e87-9bd4-29796d552b13",
+      "credentials": {
+        "smtp": {
+          "id": "iDmnBHfsSAm2mBbi",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "operations@marchtech.net",
+        "toEmail": "richard@fastcfs.com",
+        "subject": "Customer Cargo Reached Warehouse.",
+        "html": "=<p>Hello Richard,</p>\n<p>This is to inform you that your customer’s cargo has successfully reached the warehouse.</p>\n<h3>Customer & Cargo Details</h3>\n<ul>\n  <li><strong>Cargo Tracking Number:</strong> {{ $json['CARGO TRACKING NUMBER'] }}</li>\n  <li><strong>Customer Name:</strong> {{ $('Loop Over Items').item.json['CUSTOMER NAME'] }}</li>\n  <li><strong>Email:</strong> {{ $('Loop Over Items').item.json.EMAIL }}</li>\n  <li><strong>Mobile Number:</strong> {{ $('Loop Over Items').item.json['CUSTOMER WHATSAPP NUMBER'] }}</li>\n<li><strong>Cargo Destination:</strong> {{ $('Loop Over Items').item.json['CARGO DESTINATION'] }}</li>\n</ul>\n<br>\n<p>If needed, you can download the QR code associated with this cargo from the link below:</p>\n<p><a href=\"{{ $('Edit Fields').item.json['DOWNLOAD LINK'] }}\">Click Here to Download QR Code</a></p>",
+        "options": {
+          "appendAttribution": false,
+          "ccEmail": "cs3@fastcfs.com"
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1120,
+        200
+      ],
+      "id": "45ecab87-16f2-4e81-afa7-db06ada436c6",
+      "name": "RICHARD",
+      "webhookId": "4973edb2-abf3-4e87-9bd4-29796d552b13",
+      "credentials": {
+        "smtp": {
+          "id": "iDmnBHfsSAm2mBbi",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "operations@marchtech.net",
+        "toEmail": "jeston@fastcfs.com",
+        "subject": "Customer Cargo Reached Warehouse.",
+        "html": "=<p>Hello Jeston,</p>\n<p>This is to inform you that your customer’s cargo has successfully reached the warehouse.</p>\n<h3>Customer & Cargo Details</h3>\n<ul>\n  <li><strong>Cargo Tracking Number:</strong> {{ $json['CARGO TRACKING NUMBER'] }}</li>\n  <li><strong>Customer Name:</strong> {{ $('Loop Over Items').item.json['CUSTOMER NAME'] }}</li>\n  <li><strong>Email:</strong> {{ $('Loop Over Items').item.json.EMAIL }}</li>\n  <li><strong>Mobile Number:</strong> {{ $('Loop Over Items').item.json['CUSTOMER WHATSAPP NUMBER'] }}</li>\n<li><strong>Cargo Destination:</strong> {{ $('Loop Over Items').item.json['CARGO DESTINATION'] }}</li>\n</ul>\n<br>\n<p>If needed, you can download the QR code associated with this cargo from the link below:</p>\n<p><a href=\"{{ $('Edit Fields').item.json['DOWNLOAD LINK'] }}\">Click Here to Download QR Code</a></p>",
+        "options": {
+          "appendAttribution": false,
+          "ccEmail": "cs3@fastcfs.com"
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1120,
+        360
+      ],
+      "id": "e73d75c5-f9d6-4ca1-b9ec-743345c7c838",
+      "name": "JESTON",
+      "webhookId": "4973edb2-abf3-4e87-9bd4-29796d552b13",
+      "credentials": {
+        "smtp": {
+          "id": "iDmnBHfsSAm2mBbi",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "operations@marchtech.net",
+        "toEmail": "miller@fastcfs.com",
+        "subject": "Customer Cargo Reached Warehouse.",
+        "html": "=<p>Hello Miller,</p>\n<p>This is to inform you that your customer’s cargo has successfully reached the warehouse.</p>\n<h3>Customer & Cargo Details</h3>\n<ul>\n  <li><strong>Cargo Tracking Number:</strong> {{ $json['CARGO TRACKING NUMBER'] }}</li>\n  <li><strong>Customer Name:</strong> {{ $('Loop Over Items').item.json['CUSTOMER NAME'] }}</li>\n  <li><strong>Email:</strong> {{ $('Loop Over Items').item.json.EMAIL }}</li>\n  <li><strong>Mobile Number:</strong> {{ $('Loop Over Items').item.json['CUSTOMER WHATSAPP NUMBER'] }}</li>\n<li><strong>Cargo Destination:</strong> {{ $('Loop Over Items').item.json['CARGO DESTINATION'] }}</li>\n</ul>\nbr>\n<p>If needed, you can download the QR code associated with this cargo from the link below:</p>\n<p><a href=\"{{ $('Edit Fields').item.json['DOWNLOAD LINK'] }}\">Click Here to Download QR Code</a></p>",
+        "options": {
+          "appendAttribution": false,
+          "ccEmail": "cs3@fastcfs.com"
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1120,
+        500
+      ],
+      "id": "2e17c534-7dad-4224-b0fe-f451b0d6d9ec",
+      "name": "MILLER",
+      "webhookId": "4973edb2-abf3-4e87-9bd4-29796d552b13",
+      "credentials": {
+        "smtp": {
+          "id": "iDmnBHfsSAm2mBbi",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "operations@marchtech.net",
+        "toEmail": "khadar@fastcfs.com",
+        "subject": "Customer Cargo Reached Warehouse.",
+        "html": "=<p>Hello Khadar,</p>\n<p>This is to inform you that your customer’s cargo has successfully reached the warehouse.</p>\n<h3>Customer & Cargo Details</h3>\n<ul>\n  <li><strong>Cargo Tracking Number:</strong> {{ $json['CARGO TRACKING NUMBER'] }}</li>\n  <li><strong>Customer Name:</strong> {{ $('Loop Over Items').item.json['CUSTOMER NAME'] }}</li>\n  <li><strong>Email:</strong> {{ $('Loop Over Items').item.json.EMAIL }}</li>\n  <li><strong>Mobile Number:</strong> {{ $('Loop Over Items').item.json['CUSTOMER WHATSAPP NUMBER'] }}</li>\n<li><strong>Cargo Destination:</strong> {{ $('Loop Over Items').item.json['CARGO DESTINATION'] }}</li>\n</ul>\n<br>\n<p>If needed, you can download the QR code associated with this cargo from the link below:</p>\n<p><a href=\"{{ $('Edit Fields').item.json['DOWNLOAD LINK'] }}\">Click Here to Download QR Code</a></p>",
+        "options": {
+          "appendAttribution": false,
+          "ccEmail": "cs5@fastcfs.com"
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1120,
+        660
+      ],
+      "id": "e979ea3d-95d3-4d7a-994d-619b1ff73a45",
+      "name": "KHADAR",
+      "webhookId": "4973edb2-abf3-4e87-9bd4-29796d552b13",
+      "credentials": {
+        "smtp": {
+          "id": "iDmnBHfsSAm2mBbi",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "operations@marchtech.net",
+        "toEmail": "sreekumar@fastcfs.com",
+        "subject": "Customer Cargo Reached Warehouse.",
+        "html": "=<p>Hello Sreekumar,</p>\n<p>This is to inform you that your customer’s cargo has successfully reached the warehouse.</p>\n<h3>Customer & Cargo Details</h3>\n<ul>\n  <li><strong>Cargo Tracking Number:</strong> {{ $json['CARGO TRACKING NUMBER'] }}</li>\n  <li><strong>Customer Name:</strong> {{ $('Loop Over Items').item.json['CUSTOMER NAME'] }}</li>\n  <li><strong>Email:</strong> {{ $('Loop Over Items').item.json.EMAIL }}</li>\n  <li><strong>Mobile Number:</strong> {{ $('Loop Over Items').item.json['CUSTOMER WHATSAPP NUMBER'] }}</li>\n<li><strong>Cargo Destination:</strong> {{ $('Loop Over Items').item.json['CARGO DESTINATION'] }}</li>\n</ul>\n<br>\n<p>If needed, you can download the QR code associated with this cargo from the link below:</p>\n<p><a href=\"{{ $('Edit Fields').item.json['DOWNLOAD LINK'] }}\">Click Here to Download QR Code</a></p>",
+        "options": {
+          "appendAttribution": false,
+          "ccEmail": "dxb.ops4@fastcfs.com"
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1120,
+        820
+      ],
+      "id": "49f29f3a-c9bf-45fb-897e-2604a8fb5736",
+      "name": "SREEKUMAR",
+      "webhookId": "4973edb2-abf3-4e87-9bd4-29796d552b13",
+      "credentials": {
+        "smtp": {
+          "id": "iDmnBHfsSAm2mBbi",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "operations@marchtech.net",
+        "toEmail": "it@fastcfs.com",
+        "subject": "Customer Cargo Reached Warehouse.",
+        "html": "=<p>Hello Tejus,</p>\n<p>This is to inform you that your customer’s cargo has successfully reached the warehouse.</p>\n<h3>Customer & Cargo Details</h3>\n<ul>\n  <li><strong>Cargo Tracking Number:</strong> {{ $json['CARGO TRACKING NUMBER'] }}</li>\n  <li><strong>Customer Name:</strong> {{ $('Loop Over Items').item.json['CUSTOMER NAME'] }}</li>\n  <li><strong>Email:</strong> {{ $('Loop Over Items').item.json.EMAIL }}</li>\n  <li><strong>Mobile Number:</strong> {{ $('Loop Over Items').item.json['CUSTOMER WHATSAPP NUMBER'] }}</li>\n<li><strong>Cargo Destination:</strong> {{ $('Loop Over Items').item.json['CARGO DESTINATION'] }}</li>\n</ul>\n<br>\n<p>If needed, you can download the QR code associated with this cargo from the link below:</p>\n<p><a href=\"{{ $('Edit Fields').item.json['DOWNLOAD LINK'] }}\">Click Here to Download QR Code</a></p>",
+        "options": {
+          "appendAttribution": false,
+          "ccEmail": "cs3@fastcfs.com"
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1120,
+        980
+      ],
+      "id": "75ce3b57-2a95-46bb-8944-52f1e934aee1",
+      "name": "TEJUS",
+      "webhookId": "4973edb2-abf3-4e87-9bd4-29796d552b13",
+      "credentials": {
+        "smtp": {
+          "id": "iDmnBHfsSAm2mBbi",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appGOJRgoeu4TqrDs",
+          "mode": "list",
+          "cachedResultName": "N8N",
+          "cachedResultUrl": "https://airtable.com/appGOJRgoeu4TqrDs"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblAt9b37aEsbef2l",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Loop Over Items').item.json.id }}",
+            "SALES NOTIFIED": "YES",
+            "OPERATION RW NOTIFIED": "YES"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "CARGO NUMBER",
+              "displayName": "CARGO NUMBER",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "CUSTOMER NAME",
+              "displayName": "CUSTOMER NAME",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "CARGO STATUS",
+              "displayName": "CARGO STATUS",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "REACHED WAREHOUSE",
+                  "value": "REACHED WAREHOUSE"
+                },
+                {
+                  "name": "LOADED",
+                  "value": "LOADED"
+                },
+                {
+                  "name": "LEFT WAREHOUSE",
+                  "value": "LEFT WAREHOUSE"
+                },
+                {
+                  "name": "CARGO NOT REACHED WAREHOUSE",
+                  "value": "CARGO NOT REACHED WAREHOUSE"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "IMAGE",
+              "displayName": "IMAGE",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "CONTAINER NUMBER",
+              "displayName": "CONTAINER NUMBER",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "SUPPLIER NAME",
+              "displayName": "SUPPLIER NAME",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "CUSTOMER WHATSAPP NUMBER",
+              "displayName": "CUSTOMER WHATSAPP NUMBER",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "SUPPLIER WHATSAPP NUMBER",
+              "displayName": "SUPPLIER WHATSAPP NUMBER",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "EMAIL",
+              "displayName": "EMAIL",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "CARGO DESTINATION",
+              "displayName": "CARGO DESTINATION",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "DRIVER WHATSAPP NUMBER",
+              "displayName": "DRIVER WHATSAPP NUMBER",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "SALES REPRESENTATIVE NAME",
+              "displayName": "SALES REPRESENTATIVE NAME",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "ASHIF",
+                  "value": "ASHIF"
+                },
+                {
+                  "name": "FAVAZ",
+                  "value": "FAVAZ"
+                },
+                {
+                  "name": "IDRIS",
+                  "value": "IDRIS"
+                },
+                {
+                  "name": "JEENA",
+                  "value": "JEENA"
+                },
+                {
+                  "name": "JOBIN",
+                  "value": "JOBIN"
+                },
+                {
+                  "name": "RICHARD",
+                  "value": "RICHARD"
+                },
+                {
+                  "name": "ALEXIS",
+                  "value": "ALEXIS"
+                },
+                {
+                  "name": "JESTON",
+                  "value": "JESTON"
+                },
+                {
+                  "name": "MILLER",
+                  "value": "MILLER"
+                },
+                {
+                  "name": "KADHAR",
+                  "value": "KADHAR"
+                },
+                {
+                  "name": "SREEKUMAR",
+                  "value": "SREEKUMAR"
+                },
+                {
+                  "name": "TEJUS",
+                  "value": "TEJUS"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "OPERATIONS NAME",
+              "displayName": "OPERATIONS NAME",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "GOPAL",
+                  "value": "GOPAL"
+                },
+                {
+                  "name": "HARI",
+                  "value": "HARI"
+                },
+                {
+                  "name": "VETRIVEL",
+                  "value": "VETRIVEL"
+                },
+                {
+                  "name": "SELECT",
+                  "value": "SELECT"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "YARD",
+              "displayName": "YARD",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "SELECT",
+                  "value": "SELECT"
+                },
+                {
+                  "name": "YARD1",
+                  "value": "YARD1"
+                },
+                {
+                  "name": "YARD2",
+                  "value": "YARD2"
+                },
+                {
+                  "name": "YARD4",
+                  "value": "YARD4"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "RECORD CREATED TIME",
+              "displayName": "RECORD CREATED TIME",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "SALES NOTIFIED",
+              "displayName": "SALES NOTIFIED",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "YES",
+                  "value": "YES"
+                },
+                {
+                  "name": "NO",
+                  "value": "NO"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "OPERATION RW NOTIFIED",
+              "displayName": "OPERATION RW NOTIFIED",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "YES",
+                  "value": "YES"
+                },
+                {
+                  "name": "NO",
+                  "value": "NO"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "OPERATION LD NOTIFIED",
+              "displayName": "OPERATION LD NOTIFIED",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "YES",
+                  "value": "YES"
+                },
+                {
+                  "name": "NO",
+                  "value": "NO"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "OPERATION LW NOTIFIED",
+              "displayName": "OPERATION LW NOTIFIED",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "YES",
+                  "value": "YES"
+                },
+                {
+                  "name": "NO",
+                  "value": "NO"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        2040,
+        40
+      ],
+      "id": "74692b7b-fd6f-4661-a294-5ea67ef7b116",
+      "name": "Airtable1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "rJtofgpNlszquYOO",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Google Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "IDRIS",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ASHIF",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "FAVAZ",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "JEENA",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "JOBIN",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ALEXIS",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "RICHARD",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "JESTON",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "MILLER",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "KHADAR",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "SREEKUMAR",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "TEJUS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IDRIS": {
+      "main": [
+        [
+          {
+            "node": "Airtable1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ASHIF": {
+      "main": [
+        [
+          {
+            "node": "Airtable1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FAVAZ": {
+      "main": [
+        [
+          {
+            "node": "Airtable1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JEENA": {
+      "main": [
+        [
+          {
+            "node": "Airtable1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JOBIN": {
+      "main": [
+        [
+          {
+            "node": "Airtable1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ALEXIS": {
+      "main": [
+        [
+          {
+            "node": "Airtable1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RICHARD": {
+      "main": [
+        [
+          {
+            "node": "Airtable1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JESTON": {
+      "main": [
+        [
+          {
+            "node": "Airtable1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MILLER": {
+      "main": [
+        [
+          {
+            "node": "Airtable1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "KHADAR": {
+      "main": [
+        [
+          {
+            "node": "Airtable1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SREEKUMAR": {
+      "main": [
+        [
+          {
+            "node": "Airtable1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TEJUS": {
+      "main": [
+        [
+          {
+            "node": "Airtable1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "70c45c2b5857de3d50da122d8c50acd561e080bdb2d978da19d9277e7c1a1152"
+  }
+}
